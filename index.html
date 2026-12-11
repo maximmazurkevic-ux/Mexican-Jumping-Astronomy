@@ -133,6 +133,9 @@
         <button data-tab="credits" class="nav-btn px-2 py-0.5 rounded text-[11px] font-medium transition whitespace-nowrap text-slate-400/80 hover:text-[#f3e9d2] border border-transparent hover:border-[#d4a359]/30 bg-white/[0.02]">
           Благодарности
         </button>
+        <button id="open-review-btn" type="button" class="px-2 py-0.5 rounded text-[11px] font-medium transition whitespace-nowrap text-[#8ab4f8]/90 hover:text-[#f3e9d2] border border-[#8ab4f8]/25 hover:border-[#8ab4f8]/50 bg-[#8ab4f8]/5">
+          Проверка работ
+        </button>
       </div>
 
       <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto max-w-full border border-white/10 bg-[#050811] p-1 rounded-md">
@@ -301,6 +304,9 @@
           <button id="stel-mode-nearest" class="px-3 py-1 rounded text-xs font-medium text-slate-400 hover:text-white transition">
             Ближайшая из 4
           </button>
+          <button id="stel-mode-skychart" class="px-3 py-1 rounded text-xs font-medium text-slate-400 hover:text-white transition">
+            Скайчарт
+          </button>
         </div>
       </div>
 
@@ -356,6 +362,11 @@
                 <button id="stel-hint-btn" class="py-2 rounded bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-[#d4a359] transition">Подсказка</button>
               </div>
               <button id="stel-next-const-btn" class="w-full py-2 rounded bg-black/50 hover:bg-white/5 border border-white/15 text-xs text-slate-300 transition">Следующее созвездие →</button>
+              <div class="pt-2 border-t border-white/10 flex gap-1.5">
+                <input id="stel-student-name" type="text" placeholder="Ваше имя..." class="flex-1 min-w-0 bg-[#070b14] border border-white/15 rounded px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#d4a359]" />
+                <button id="stel-submit-const-btn" type="button" class="px-3 py-1.5 rounded bg-[#8ab4f8]/15 hover:bg-[#8ab4f8]/25 border border-[#8ab4f8]/40 text-xs font-medium text-[#8ab4f8] whitespace-nowrap transition">Отправить</button>
+              </div>
+              <div id="stel-submit-feedback" class="hidden text-[11px] rounded px-2.5 py-1.5 border"></div>
             </div>
           </div>
 
@@ -428,6 +439,45 @@
             <div id="stel-nearest-feedback" class="hidden rounded p-3 text-xs border"></div>
             <button id="stel-next-nearest-btn" class="w-full py-2 rounded bg-[#d4a359]/20 hover:bg-[#d4a359]/30 border border-[#d4a359]/40 text-xs font-medium text-[#f3e9d2] transition">Новая случайная точка →</button>
           </div>
+
+          <div id="stel-skychart-panel" class="hidden space-y-3">
+            <div>
+              <div class="text-[10px] font-mono-astro uppercase tracking-widest text-[#d4a359]">Редактор скайчарта</div>
+              <h3 class="font-serif-atlas text-xl font-bold text-[#f3e9d2] mt-0.5">Создание карты неба</h3>
+              <p class="text-[11px] text-slate-400 mt-1">Рисуйте линии созвездий, ставьте метки объектов и подписи, скачивайте PNG или отправляйте на проверку.</p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-[10px] font-mono-astro uppercase text-slate-400">Область неба (созвездие)</label>
+              <select id="sc-const-select" class="w-full bg-[#070b14] border border-white/15 text-slate-200 text-xs rounded px-2.5 py-1.5 focus:outline-none focus:border-[#d4a359]"></select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="sc-tool-line" type="button" class="sc-tool-btn py-1.5 px-2 rounded text-xs font-medium bg-[#d4a359]/20 border border-[#d4a359]/50 text-[#f3e9d2] transition">✏️ Линия</button>
+              <button id="sc-tool-marker" type="button" class="sc-tool-btn py-1.5 px-2 rounded text-xs font-medium bg-black/40 border border-white/15 text-slate-300 hover:text-white transition">📍 Метка</button>
+              <button id="sc-tool-pan" type="button" class="sc-tool-btn py-1.5 px-2 rounded text-xs font-medium bg-black/40 border border-white/15 text-slate-300 hover:text-white transition">✋ Двигать карту</button>
+              <button id="sc-toggle-ecliptic" type="button" class="py-1.5 px-2 rounded text-xs font-medium bg-black/40 border border-white/15 text-amber-200 hover:bg-white/5 transition">Эклиптика: Вкл</button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <input id="sc-label-input" type="text" placeholder="Подпись для метки (напр. M31)..." class="flex-1 min-w-0 bg-[#070b14] border border-white/15 rounded px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#d4a359]" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="sc-undo-btn" type="button" class="py-1.5 rounded bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200 transition">↶ Отменить</button>
+              <button id="sc-clear-btn" type="button" class="py-1.5 rounded bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-rose-300 transition">Очистить</button>
+            </div>
+
+            <button id="sc-download-btn" type="button" class="w-full py-2 rounded bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-medium text-slate-200 transition">⬇ Скачать скайчарт (PNG)</button>
+
+            <div class="pt-2 border-t border-white/10 space-y-2">
+              <div class="flex gap-1.5">
+                <input id="sc-student-name" type="text" placeholder="Ваше имя..." class="flex-1 min-w-0 bg-[#070b14] border border-white/15 rounded px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#d4a359]" />
+                <button id="sc-submit-btn" type="button" class="px-3 py-1.5 rounded bg-[#8ab4f8]/20 hover:bg-[#8ab4f8]/30 border border-[#8ab4f8]/50 text-xs font-semibold text-[#8ab4f8] whitespace-nowrap transition">На проверку</button>
+              </div>
+              <div id="sc-submit-feedback" class="hidden text-[11px] rounded px-2.5 py-1.5 border"></div>
+            </div>
+          </div>
           <div class="text-[11px] text-slate-500 border-t border-white/10 pt-3">
             Колёсико мыши меняет масштаб неба (от 25° до 110°).
           </div>
@@ -495,6 +545,13 @@
             <p class="text-[11px] text-slate-400">Отгаданные объекты открываются зелёным цветом</p>
           </div>
           <div id="moon-checklist" class="space-y-1.5 text-xs"></div>
+          <div class="pt-3 border-t border-white/10 space-y-2">
+            <div class="flex gap-1.5">
+              <input id="moon-student-name" type="text" placeholder="Ваше имя..." class="flex-1 min-w-0 bg-[#070b14] border border-white/15 rounded px-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#d4a359]" />
+              <button id="moon-submit-btn" type="button" class="px-3 py-1.5 rounded bg-[#8ab4f8]/20 hover:bg-[#8ab4f8]/30 border border-[#8ab4f8]/45 text-xs font-medium text-[#8ab4f8] whitespace-nowrap transition">Отправить</button>
+            </div>
+            <div id="moon-submit-feedback" class="hidden text-[11px] rounded px-2.5 py-1.5 border"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1598,6 +1655,7 @@
     let userEdges = [], showHint = false, gradeResult = null, dragStartNode = null, dragCurrPos = null, selectedStarNode = null, quizTargetStar = null;
     let coordsQuiz = { target: null, answered: false, right: 0, total: 0 };
     let nearestQuiz = { ra: 0, dec: 0, candidates: [], winnerIdx: 0, answered: false, right: 0, total: 0 };
+    let scState = { tool: 'line', showEcliptic: true, lines: [], markers: [], history: [], lineStart: null, dragCurr: null, title: 'Произвольная область' };
 
     function angularSepDeg(ra1H, dec1D, ra2H, dec2D) {
       const r1 = ra1H * 15 * Math.PI / 180, d1 = dec1D * Math.PI / 180;
@@ -1610,8 +1668,10 @@
       const htmlOpts = CONSTELLATIONS.map((c, idx) => `<option value="${idx}">${idx + 1}. ${c.name}</option>`).join('');
       const s1 = document.getElementById('stel-const-select');
       const s2 = document.getElementById('stel-star-const-select');
+      const s3 = document.getElementById('sc-const-select');
       if (s1 && !s1.options.length) s1.innerHTML = htmlOpts;
       if (s2 && !s2.options.length) s2.innerHTML = htmlOpts;
+      if (s3 && !s3.options.length) s3.innerHTML = htmlOpts;
     }
 
     function loadConstellationTask() {
@@ -1738,6 +1798,65 @@
           ctx.fillText(s[2].split(' (')[0] + ' (' + s[1] + ')', p.x + 18, p.y - 6);
         }
       }
+      if (stelMode === 'skychart') {
+        if (scState.showEcliptic) {
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          let started = false;
+          const eps = 23.44 * Math.PI / 180;
+          for (let lam = 0; lam <= 360; lam += 4) {
+            const lr = lam * Math.PI / 180;
+            const dec = Math.asin(Math.sin(eps) * Math.sin(lr)) * 180 / Math.PI;
+            let ra = Math.atan2(Math.cos(eps) * Math.sin(lr), Math.cos(lr)) * 12 / Math.PI;
+            if (ra < 0) ra += 24;
+            const p = projectSky(ra, dec, stelState.cRa, stelState.cDec, stelState.fov, w, h);
+            if (p && p.visible) {
+              if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+              else ctx.lineTo(p.x, p.y);
+            } else { started = false; }
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+        scState.lines.forEach(seg => {
+          const pa = projectSky(seg.a.ra, seg.a.dec, stelState.cRa, stelState.cDec, stelState.fov, w, h);
+          const pb = projectSky(seg.b.ra, seg.b.dec, stelState.cRa, stelState.cDec, stelState.fov, w, h);
+          if (pa && pb && (pa.visible || pb.visible)) {
+            ctx.strokeStyle = '#8ab4f8';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+          }
+        });
+        if (scState.lineStart && scState.dragCurr) {
+          const pa = projectSky(scState.lineStart.ra, scState.lineStart.dec, stelState.cRa, stelState.cDec, stelState.fov, w, h);
+          if (pa) {
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = '#d4a359';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(scState.dragCurr.x, scState.dragCurr.y); ctx.stroke();
+            ctx.restore();
+          }
+        }
+        scState.markers.forEach(m => {
+          const pm = projectSky(m.ra, m.dec, stelState.cRa, stelState.cDec, stelState.fov, w, h);
+          if (pm && pm.visible) {
+            ctx.strokeStyle = '#d4a359';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.arc(pm.x, pm.y, 7, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#d4a359';
+            ctx.beginPath(); ctx.arc(pm.x, pm.y, 2.5, 0, Math.PI * 2); ctx.fill();
+            if (m.label) {
+              ctx.fillStyle = '#f3e9d2';
+              ctx.font = '600 11px Inter, sans-serif';
+              ctx.fillText(m.label, pm.x + 10, pm.y + 4);
+            }
+          }
+        });
+      }
       if (stelMode === 'nearest') {
         const pt = projectSky(nearestQuiz.ra, nearestQuiz.dec, stelState.cRa, stelState.cDec, stelState.fov, w, h);
         if (pt && pt.visible) {
@@ -1776,6 +1895,25 @@
       }
     }
 
+    function unprojectSky(px, py, cRaH, cDecD, fovDeg, w, h) {
+      const scale = Math.min(w, h) / (2 * Math.tan((fovDeg * Math.PI / 180) / 2));
+      const x = (px - w / 2) / scale;
+      const y = (h / 2 - py) / scale;
+      const r2 = x * x + y * y;
+      const rho = Math.sqrt(r2);
+      if (rho === 0) return { ra: cRaH, dec: cDecD };
+      const c = 2 * Math.atan(rho / 2);
+      const ra0 = cRaH * 15 * Math.PI / 180;
+      const dec0 = cDecD * Math.PI / 180;
+      const sinC = Math.sin(c), cosC = Math.cos(c);
+      const sinDec = cosC * Math.sin(dec0) + (y * sinC * Math.cos(dec0)) / rho;
+      const dec = Math.asin(Math.max(-1, Math.min(1, sinDec)));
+      const ra = ra0 - Math.atan2(x * sinC, rho * Math.cos(dec0) * cosC - y * Math.sin(dec0) * sinC);
+      let raH = (ra * 180 / Math.PI) / 15;
+      raH = ((raH % 24) + 24) % 24;
+      return { ra: raH, dec: dec * 180 / Math.PI };
+    }
+
     (function setupStelInput() {
       const c = document.getElementById('stel-canvas');
       let panning = false, lx = 0, ly = 0;
@@ -1807,11 +1945,34 @@
             selectedStarNode = hit; renderStelCanvas(); return;
           }
         }
+        if (stelMode === 'skychart') {
+          if (scState.tool === 'marker') {
+            const pt = unprojectSky(x, y, stelState.cRa, stelState.cDec, stelState.fov, rect.width, rect.height);
+            const lbl = document.getElementById('sc-label-input').value.trim() || `M${scState.markers.length + 1}`;
+            scState.markers.push({ ra: pt.ra, dec: pt.dec, label: lbl });
+            scState.history.push('marker');
+            playTone(640, 0.06, 'sine', 0.05);
+            renderStelCanvas();
+            return;
+          }
+          if (scState.tool === 'line') {
+            const pt = unprojectSky(x, y, stelState.cRa, stelState.cDec, stelState.fov, rect.width, rect.height);
+            scState.lineStart = pt;
+            scState.dragCurr = { x, y };
+            renderStelCanvas();
+            return;
+          }
+        }
         panning = true; lx = e.clientX; ly = e.clientY;
       });
       c.addEventListener('pointermove', e => {
         const rect = c.getBoundingClientRect();
         if (dragStartNode) { dragCurrPos = { x: e.clientX - rect.left, y: e.clientY - rect.top }; renderStelCanvas(); return; }
+        if (stelMode === 'skychart' && scState.lineStart) {
+          scState.dragCurr = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+          renderStelCanvas();
+          return;
+        }
         if (!panning) return;
         stelState.cRa = (stelState.cRa + (e.clientX - lx) * 0.015 + 24) % 24;
         stelState.cDec = Math.max(-89, Math.min(89, stelState.cDec + (e.clientY - ly) * 0.18));
@@ -1823,6 +1984,19 @@
           const hit = hitNode(e.clientX - rect.left, e.clientY - rect.top);
           if (hit && hit.id !== dragStartNode.id) { addEdge(dragStartNode.id, hit.id); selectedStarNode = hit; }
           dragStartNode = null; dragCurrPos = null; renderStelCanvas();
+        }
+        if (stelMode === 'skychart' && scState.lineStart) {
+          const rect = c.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          const endPt = unprojectSky(x, y, stelState.cRa, stelState.cDec, stelState.fov, rect.width, rect.height);
+          const pa = projectSky(scState.lineStart.ra, scState.lineStart.dec, stelState.cRa, stelState.cDec, stelState.fov, rect.width, rect.height);
+          if (pa && Math.hypot(pa.x - x, pa.y - y) > 6) {
+            scState.lines.push({ a: scState.lineStart, b: endPt });
+            scState.history.push('line');
+            playTone(520, 0.05, 'sine', 0.05);
+          }
+          scState.lineStart = null; scState.dragCurr = null;
+          renderStelCanvas();
         }
         panning = false;
       });
@@ -1972,19 +2146,34 @@
       renderStelCanvas();
     }
 
+    function loadSkyChartMode() {
+      populateStelSelectors();
+      const con = CONSTELLATIONS[stelConIdx];
+      scState.title = con.name;
+      stelState.cRa = con.centerRa;
+      stelState.cDec = con.centerDec;
+      stelState.fov = 65;
+      document.getElementById('stel-target-pill').textContent = `Скайчарт: ${con.name.split(' (')[0]}`;
+      const sel = document.getElementById('sc-const-select');
+      if (sel) sel.value = String(stelConIdx);
+      renderStelCanvas();
+    }
+
     function setStelMode(mode) {
       stelMode = mode;
       const btnIds = {
         const: 'stel-mode-const',
         stars: 'stel-mode-stars',
         coords: 'stel-mode-coords',
-        nearest: 'stel-mode-nearest'
+        nearest: 'stel-mode-nearest',
+        skychart: 'stel-mode-skychart'
       };
       const panelIds = {
         const: 'stel-const-panel',
         stars: 'stel-stars-panel',
         coords: 'stel-coords-panel',
-        nearest: 'stel-nearest-panel'
+        nearest: 'stel-nearest-panel',
+        skychart: 'stel-skychart-panel'
       };
       Object.keys(btnIds).forEach(k => {
         document.getElementById(btnIds[k]).className = k === mode
@@ -1996,14 +2185,56 @@
       else if (mode === 'stars') loadStarQuizTask();
       else if (mode === 'coords') loadCoordsQuizTask();
       else if (mode === 'nearest') loadNearestQuizTask();
+      else if (mode === 'skychart') loadSkyChartMode();
+    }
+
+    function setScTool(tool) {
+      scState.tool = tool;
+      const map = { line: 'sc-tool-line', marker: 'sc-tool-marker', pan: 'sc-tool-pan' };
+      Object.keys(map).forEach(k => {
+        document.getElementById(map[k]).className = k === tool
+          ? 'sc-tool-btn py-1.5 px-2 rounded text-xs font-medium bg-[#d4a359]/20 border border-[#d4a359]/50 text-[#f3e9d2] transition'
+          : 'sc-tool-btn py-1.5 px-2 rounded text-xs font-medium bg-black/40 border border-white/15 text-slate-300 hover:text-white transition';
+      });
     }
 
     document.getElementById('stel-mode-const').addEventListener('click', () => setStelMode('const'));
     document.getElementById('stel-mode-stars').addEventListener('click', () => setStelMode('stars'));
     document.getElementById('stel-mode-coords').addEventListener('click', () => setStelMode('coords'));
     document.getElementById('stel-mode-nearest').addEventListener('click', () => setStelMode('nearest'));
+    document.getElementById('stel-mode-skychart').addEventListener('click', () => setStelMode('skychart'));
     document.getElementById('stel-next-coords-btn').addEventListener('click', loadCoordsQuizTask);
     document.getElementById('stel-next-nearest-btn').addEventListener('click', loadNearestQuizTask);
+
+    document.getElementById('sc-const-select').addEventListener('change', e => {
+      stelConIdx = Number(e.target.value) || 0;
+      loadSkyChartMode();
+    });
+    document.getElementById('sc-tool-line').addEventListener('click', () => setScTool('line'));
+    document.getElementById('sc-tool-marker').addEventListener('click', () => setScTool('marker'));
+    document.getElementById('sc-tool-pan').addEventListener('click', () => setScTool('pan'));
+    document.getElementById('sc-toggle-ecliptic').addEventListener('click', () => {
+      scState.showEcliptic = !scState.showEcliptic;
+      document.getElementById('sc-toggle-ecliptic').textContent = `Эклиптика: ${scState.showEcliptic ? 'Вкл' : 'Выкл'}`;
+      renderStelCanvas();
+    });
+    document.getElementById('sc-undo-btn').addEventListener('click', () => {
+      const last = scState.history.pop();
+      if (last === 'line') scState.lines.pop();
+      else if (last === 'marker') scState.markers.pop();
+      renderStelCanvas();
+    });
+    document.getElementById('sc-clear-btn').addEventListener('click', () => {
+      scState.lines = []; scState.markers = []; scState.history = [];
+      renderStelCanvas();
+    });
+    document.getElementById('sc-download-btn').addEventListener('click', () => {
+      const c = document.getElementById('stel-canvas');
+      const a = document.createElement('a');
+      a.download = `skychart-${CONSTELLATIONS[stelConIdx].id}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    });
 
     // =========================================================================
     // 9. MODULE 3: ORDERED CATALOG (320 DSO + 200 STARS)
@@ -2390,24 +2621,46 @@
     let gameTimerId = null, gameTimeLeft = 90.0, gameScore = 0, gameStreak = 0, gameCorrect = 0, gameSkips = 0, currentQuizObj = null, gameLocked = false, gamePool = [];
 
     function getLeaderboard() { try { return JSON.parse(localStorage.getItem('mja_leaderboard') || '[]'); } catch (e) { return []; } }
-    function saveScore(name, score, correct) {
+    function escapeLbHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    async function saveScore(name, score, correct) {
+      const entry = {
+        name: (name || 'Астроном').slice(0, 40),
+        score: Math.round(score),
+        correct: Math.round(correct),
+        date: new Date().toLocaleDateString('ru-RU')
+      };
       const lb = getLeaderboard();
-      lb.push({ name: name || 'Астроном', score, correct, date: new Date().toLocaleDateString('ru-RU') });
+      lb.push(entry);
       lb.sort((a, b) => b.score - a.score);
       try { localStorage.setItem('mja_leaderboard', JSON.stringify(lb.slice(0, 15))); } catch (e) {}
-      renderLeaderboard();
+      if (typeof window.cloudSaveScore === 'function') {
+        try { await window.cloudSaveScore(entry.name, entry.score, entry.correct, entry.date); } catch (e) {}
+      }
+      await renderLeaderboard();
       renderMoonUI();
     }
-    function renderLeaderboard() {
-      const lb = getLeaderboard(), list = document.getElementById('leaderboard-list');
+    async function renderLeaderboard() {
+      const list = document.getElementById('leaderboard-list');
+      let lb = getLeaderboard();
+      if (typeof window.cloudLoadLeaderboard === 'function') {
+        try {
+          const cloudLb = await window.cloudLoadLeaderboard();
+          if (Array.isArray(cloudLb) && cloudLb.length) {
+            lb = cloudLb;
+            try { localStorage.setItem('mja_leaderboard', JSON.stringify(lb.slice(0, 15))); } catch (e) {}
+          }
+        } catch (e) {}
+      }
       if (!lb.length) { list.innerHTML = '<div class="text-xs text-slate-500 text-center py-8">Пока нет рекордов.</div>'; return; }
       list.innerHTML = lb.map((r, i) => `
         <div class="flex items-center justify-between px-3 py-2 rounded bg-black/40 border border-white/10 text-xs">
           <div class="flex items-center gap-3">
             <span class="font-mono-astro font-bold text-[#d4a359]">#${i + 1}</span>
-            <div><div class="font-medium text-white">${r.name}</div><div class="text-[10px] text-slate-500">Верно: ${r.correct} • ${r.date}</div></div>
+            <div><div class="font-medium text-white">${escapeLbHtml(r.name)}</div><div class="text-[10px] text-slate-500">Верно: ${Number(r.correct) || 0} • ${escapeLbHtml(r.date)}</div></div>
           </div>
-          <span class="font-mono-astro font-bold text-[#8ab4f8]">${r.score}</span>
+          <span class="font-mono-astro font-bold text-[#8ab4f8]">${Number(r.score) || 0}</span>
         </div>
       `).join('');
     }
@@ -2536,9 +2789,11 @@
       document.getElementById('game-sound-btn').textContent = `Звук: ${soundEnabled ? 'Вкл' : 'Выкл'}`;
     });
     document.getElementById('firebase-guide-btn').addEventListener('click', () => {
+      const connected = typeof window.cloudLoadLeaderboard === 'function';
       openModal(`
         <h3 class="font-serif-atlas text-2xl font-bold text-[#f3e9d2] mb-2">Облачный рейтинг (Firebase Firestore)</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">Подробный пошаговый гайд по подключению Firestore, правилам безопасности и готовый код интеграции уже приведены в ответе в чате.</p>
+        <p class="text-xs text-slate-300 leading-relaxed mb-2">Проект <span class="font-mono-astro text-[#d4a359]">mexican-jumping-astronomy</span> подключён. Статус SDK: <strong class="${connected ? 'text-emerald-300' : 'text-amber-300'}">${connected ? 'активен' : 'локальный резерв (offline)'}</strong>.</p>
+        <p class="text-xs text-slate-400 leading-relaxed">Рекорды автоматически сохраняются в коллекцию <span class="font-mono-astro text-[#8ab4f8]">leaderboard</span> в Cloud Firestore и дублируются в локальный кэш браузера.</p>
       `);
     });
 
@@ -2694,6 +2949,41 @@
     let moonActiveId = null;
     let moonRevealAll = false;
 
+    const PLANET_WIKI_FILES = {
+      mars: { file: 'File:Solarsystemscope_texture_2k_mars.jpg', lonOffset: 0 },
+      mercury: { file: 'File:Mercury_global_map_2013-05-14_bright.png', lonOffset: 0 },
+      venus: { file: 'File:Cylindrical_Map_of_Venus.jpg', lonOffset: 240 },
+      jupiter: { file: 'File:Jupiter_Cylindrical_Map_-_Dec_2000_PIA07782.jpg', lonOffset: 0 }
+    };
+    const planetTexCache = {};
+
+    async function loadPlanetTexture(bodyKey) {
+      if (planetTexCache[bodyKey]) return planetTexCache[bodyKey];
+      const spec = PLANET_WIKI_FILES[bodyKey];
+      if (!spec) return null;
+      try {
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(spec.file)}&prop=imageinfo&iiprop=url&iiurlwidth=1280&format=json&origin=*`;
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        const pages = data?.query?.pages || {};
+        const pg = Object.values(pages)[0];
+        const url = pg?.imageinfo?.[0]?.thumburl || pg?.imageinfo?.[0]?.url;
+        if (!url) return null;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url;
+        });
+        planetTexCache[bodyKey] = img;
+        if (activeBody === bodyKey) drawPlanetCanvas(bodyKey);
+        return img;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function normMoonStr(s) {
       return s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     }
@@ -2734,12 +3024,26 @@
       ctx.rect(mx, my, mw, mh);
       ctx.clip();
 
-      const grad = ctx.createLinearGradient(mx, my, mx, my + mh);
-      grad.addColorStop(0, body.palette.bg1);
-      grad.addColorStop(0.5, body.palette.bg2);
-      grad.addColorStop(1, body.palette.bg1);
-      ctx.fillStyle = grad;
-      ctx.fillRect(mx, my, mw, mh);
+      const texImg = planetTexCache[bodyKey];
+      if (texImg) {
+        const lonOff = PLANET_WIKI_FILES[bodyKey]?.lonOffset || 0;
+        if (lonOff === 0) {
+          ctx.drawImage(texImg, mx, my, mw, mh);
+        } else {
+          const shiftFrac = ((180 - lonOff + 360) % 360) / 360;
+          const sxSplit = texImg.width * (1 - shiftFrac);
+          const w1 = mw * shiftFrac;
+          ctx.drawImage(texImg, sxSplit, 0, texImg.width - sxSplit, texImg.height, mx, my, w1, mh);
+          ctx.drawImage(texImg, 0, 0, sxSplit, texImg.height, mx + w1, my, mw - w1, mh);
+        }
+      } else {
+        loadPlanetTexture(bodyKey);
+        const grad = ctx.createLinearGradient(mx, my, mx, my + mh);
+        grad.addColorStop(0, body.palette.bg1);
+        grad.addColorStop(0.5, body.palette.bg2);
+        grad.addColorStop(1, body.palette.bg1);
+        ctx.fillStyle = grad;
+        ctx.fillRect(mx, my, mw, mh);
 
       const toXY = (lon, lat) => ({
         x: mx + ((lon + 180) / 360) * mw,
@@ -2816,6 +3120,7 @@
         const oval = toXY(75, -33);
         ctx.fillStyle = 'rgba(239, 135, 100, 0.88)';
         ctx.beginPath(); ctx.ellipse(oval.x, oval.y, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+      }
       }
 
       // Lat / Lon graticule
@@ -3031,6 +3336,179 @@
     document.getElementById('modal-close').addEventListener('click', () => document.getElementById('modal-backdrop').classList.add('hidden'));
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') document.getElementById('modal-backdrop').classList.add('hidden'); });
 
+    // =========================================================================
+    // 12B. SUBMISSION & TEACHER REVIEW SYSTEM (FIRESTORE + LOCAL FALLBACK)
+    // =========================================================================
+    function getLocalSubmissions() {
+      try { return JSON.parse(localStorage.getItem('mja_submissions') || '[]'); } catch (e) { return []; }
+    }
+
+    function compressCanvasDataUrl(canvas, maxW = 560) {
+      const tmp = document.createElement('canvas');
+      const scale = Math.min(1, maxW / canvas.width);
+      tmp.width = Math.round(canvas.width * scale);
+      tmp.height = Math.round(canvas.height * scale);
+      tmp.getContext('2d').drawImage(canvas, 0, 0, tmp.width, tmp.height);
+      return tmp.toDataURL('image/webp', 0.72);
+    }
+
+    async function submitWorkForReview(payload, fbEl) {
+      const record = {
+        id: 'local_' + Date.now(),
+        studentName: (payload.studentName || 'Астроном').slice(0, 40),
+        kind: payload.kind,
+        title: payload.title,
+        summary: payload.summary,
+        imageData: payload.imageData || '',
+        status: 'pending',
+        comment: '',
+        date: new Date().toLocaleString('ru-RU')
+      };
+      const local = getLocalSubmissions();
+      local.unshift(record);
+      try { localStorage.setItem('mja_submissions', JSON.stringify(local.slice(0, 30))); } catch (e) {}
+
+      let cloudOk = false;
+      if (typeof window.cloudSubmitWork === 'function') {
+        try {
+          await window.cloudSubmitWork(record);
+          cloudOk = true;
+        } catch (e) {
+          console.warn('Cloud submit error:', e);
+        }
+      }
+      if (fbEl) {
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'text-[11px] rounded px-2.5 py-1.5 border bg-emerald-500/15 border-emerald-400/40 text-emerald-200';
+        fbEl.textContent = cloudOk ? 'Отправлено преподавателю в облако!' : 'Сохранено локально (проверьте правила Firestore для облака).';
+      }
+    }
+
+    document.getElementById('stel-submit-const-btn').addEventListener('click', () => {
+      const con = CONSTELLATIONS[stelConIdx];
+      const name = document.getElementById('stel-student-name').value.trim();
+      const acc = document.getElementById('stel-accuracy').textContent;
+      const img = compressCanvasDataUrl(document.getElementById('stel-canvas'));
+      submitWorkForReview({
+        studentName: name,
+        kind: 'Созвездие',
+        title: con.name,
+        summary: `Линий: ${userEdges.length} • Точность: ${acc}`,
+        imageData: img
+      }, document.getElementById('stel-submit-feedback'));
+    });
+
+    document.getElementById('sc-submit-btn').addEventListener('click', () => {
+      const con = CONSTELLATIONS[stelConIdx];
+      const name = document.getElementById('sc-student-name').value.trim();
+      const img = compressCanvasDataUrl(document.getElementById('stel-canvas'));
+      submitWorkForReview({
+        studentName: name,
+        kind: 'Скайчарт',
+        title: con.name,
+        summary: `Линий: ${scState.lines.length} • Меток: ${scState.markers.length}`,
+        imageData: img
+      }, document.getElementById('sc-submit-feedback'));
+    });
+
+    document.getElementById('moon-submit-btn').addEventListener('click', () => {
+      const body = PLANET_BODIES[activeBody];
+      const solvedSet = bodySolved[activeBody];
+      const name = document.getElementById('moon-student-name').value.trim();
+      let img = '';
+      if (activeBody !== 'moon') {
+        img = compressCanvasDataUrl(document.getElementById('planet-canvas'));
+      }
+      submitWorkForReview({
+        studentName: name,
+        kind: 'Карта тела СС',
+        title: body.title,
+        summary: `Отгадано объектов: ${solvedSet.size} / ${body.features.length}`,
+        imageData: img
+      }, document.getElementById('moon-submit-feedback'));
+    });
+
+    async function openReviewDashboard(filterKind = 'all') {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <h3 class="font-serif-atlas text-2xl font-bold text-[#f3e9d2]">Кабинет проверки работ</h3>
+              <p class="text-[11px] text-slate-400">Присланные карты созвездий, скайчарты и карты планет из Firebase Firestore</p>
+            </div>
+            <select id="review-filter-kind" class="bg-[#070b14] border border-white/15 text-slate-200 text-xs rounded px-2.5 py-1.5">
+              <option value="all" ${filterKind === 'all' ? 'selected' : ''}>Все работы</option>
+              <option value="Скайчарт" ${filterKind === 'Скайчарт' ? 'selected' : ''}>Скайчарты</option>
+              <option value="Созвездие" ${filterKind === 'Созвездие' ? 'selected' : ''}>Созвездия</option>
+              <option value="Карта тела СС" ${filterKind === 'Карта тела СС' ? 'selected' : ''}>Луна и планеты</option>
+            </select>
+          </div>
+          <div id="review-list" class="space-y-3 text-xs text-slate-300">Загрузка работ...</div>
+        </div>
+      `);
+
+      let items = getLocalSubmissions();
+      if (typeof window.cloudLoadSubmissions === 'function') {
+        try {
+          const cloudItems = await window.cloudLoadSubmissions();
+          if (Array.isArray(cloudItems) && cloudItems.length) items = cloudItems;
+        } catch (e) {}
+      }
+
+      const renderItems = (kind) => {
+        const listEl = document.getElementById('review-list');
+        if (!listEl) return;
+        const filtered = items.filter(x => kind === 'all' || x.kind === kind);
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="py-8 text-center text-slate-500">Пока нет отправленных работ.</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map(item => {
+          const badge = item.status === 'approved'
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px]">Принято</span>'
+            : (item.status === 'revision'
+              ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/30 text-[10px]">На доработку</span>'
+              : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30 text-[10px]">На проверке</span>');
+          return `
+            <div class="p-3 rounded bg-black/45 border border-white/10 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-semibold text-[#f3e9d2]">${escapeLbHtml(item.studentName)}</span>
+                  <span class="text-slate-500">• ${escapeLbHtml(item.kind)}: ${escapeLbHtml(item.title)}</span>
+                </div>
+                ${badge}
+              </div>
+              <div class="text-[11px] text-slate-400">${escapeLbHtml(item.summary)} • ${escapeLbHtml(item.date)}</div>
+              ${item.imageData ? `<img src="${item.imageData}" alt="Работа" class="w-full max-h-60 object-contain rounded border border-white/10 bg-[#020409]" />` : ''}
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" data-rid="${item.id}" data-st="approved" class="rev-act-btn px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-[11px] text-emerald-200">✓ Принять</button>
+                <button type="button" data-rid="${item.id}" data-st="revision" class="rev-act-btn px-2.5 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-[11px] text-rose-200">↺ На доработку</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.rev-act-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.rid, st = btn.dataset.st;
+            const target = items.find(x => x.id === id);
+            if (target) target.status = st;
+            if (!id.startsWith('local_') && typeof window.cloudUpdateSubmission === 'function') {
+              try { await window.cloudUpdateSubmission(id, st); } catch (e) {}
+            } else {
+              try { localStorage.setItem('mja_submissions', JSON.stringify(items)); } catch (e) {}
+            }
+            renderItems(document.getElementById('review-filter-kind').value);
+          });
+        });
+      };
+
+      document.getElementById('review-filter-kind').addEventListener('change', e => renderItems(e.target.value));
+      renderItems(filterKind);
+    }
+
+    document.getElementById('open-review-btn').addEventListener('click', () => openReviewDashboard('all'));
+
     function initApp() {
       renderDsoCard();
       loadConstellationTask();
@@ -3046,6 +3524,72 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
     else initApp();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDnUc98TErkr3aLXq_EY7i-HmtKATc7Df8",
+      authDomain: "mexican-jumping-astronomy.firebaseapp.com",
+      databaseURL: "https://mexican-jumping-astronomy-default-rtdb.firebaseio.com",
+      projectId: "mexican-jumping-astronomy",
+      storageBucket: "mexican-jumping-astronomy.firebasestorage.app",
+      messagingSenderId: "382186294039",
+      appId: "1:382186294039:web:5ad955017dd97ad3408552",
+      measurementId: "G-L968YTQY2X"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      window.cloudSaveScore = async (name, score, correct, dateStr) => {
+        await addDoc(collection(db, "leaderboard"), {
+          name: (name || "Астроном").slice(0, 40),
+          score: Math.round(score),
+          correct: Math.round(correct),
+          date: dateStr || new Date().toLocaleDateString("ru-RU"),
+          createdAt: serverTimestamp()
+        });
+      };
+
+      window.cloudLoadLeaderboard = async () => {
+        const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(15));
+        const snap = await getDocs(q);
+        return snap.docs.map(d => d.data());
+      };
+
+      window.cloudSubmitWork = async (record) => {
+        await addDoc(collection(db, "submissions"), {
+          studentName: record.studentName,
+          kind: record.kind,
+          title: record.title,
+          summary: record.summary,
+          imageData: record.imageData || "",
+          status: "pending",
+          date: record.date,
+          createdAt: serverTimestamp()
+        });
+      };
+
+      window.cloudLoadSubmissions = async () => {
+        const q = query(collection(db, "submissions"), orderBy("createdAt", "desc"), limit(40));
+        const snap = await getDocs(q);
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      };
+
+      window.cloudUpdateSubmission = async (docId, status) => {
+        await updateDoc(doc(db, "submissions", docId), { status });
+      };
+
+      if (typeof renderLeaderboard === 'function') {
+        renderLeaderboard();
+      }
+    } catch (err) {
+      console.warn('Firebase init fallback:', err);
+    }
   </script>
 </body>
 </html>
